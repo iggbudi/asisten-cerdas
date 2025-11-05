@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asisten Entrepreneur Cerdas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-logo">
+        <img src="logo.jpg" alt="Universitas Stikubank" />
+      </div>
+      <div class="hero-content">
+        <h1>Asisten Entrepreneur Cerdas</h1>
+        <p>Temukan segmen terbaik dan strategi pemasaran yang tepat dalam hitungan menit.</p>
+        <button id="start-btn" class="primary-btn">Mulai Sekarang</button>
+      </div>
+    </header>
+
+    <main class="wizard hidden" id="wizard">
+      <div class="wizard-header">
+        <div class="wizard-progress">
+          <div class="wizard-progress-bar" id="progress-bar"></div>
+        </div>
+        <p id="progress-label">Langkah 1 dari 4</p>
+      </div>
+
+      <section class="wizard-step" data-step="1">
+        <h2>Langkah 1 · Kenali Produkmu</h2>
+        <p class="step-subtitle">Isi ringkas tentang produk agar kami memahami konteks bisnis Anda.</p>
+        <form id="product-form" class="form-grid">
+          <label>
+            Nama produk / brand
+            <input type="text" name="name" required placeholder="Contoh: Granola Sehat Nusantara" />
+          </label>
+          <label>
+            Deskripsi singkat produk
+            <textarea name="description" rows="4" required placeholder="Ceritakan manfaat utama, bahan, atau cara kerja produk."></textarea>
+          </label>
+          <label>
+            Posisi harga atau kisaran
+            <input type="text" name="pricePoint" placeholder="Contoh: premium menengah Rp80-100 ribu" />
+          </label>
+          <label>
+            Cara distribusi saat ini
+            <input type="text" name="distribution" placeholder="Contoh: toko online Instagram & marketplace" />
+          </label>
+          <label>
+            Target pelanggan yang dibayangkan
+            <input type="text" name="targetHint" placeholder="Contoh: pekerja kantoran yang ingin sarapan sehat" />
+          </label>
+        </form>
+        <div class="wizard-actions">
+          <button class="primary-btn" id="to-step-2">Lanjutkan</button>
+        </div>
+      </section>
+
+      <section class="wizard-step hidden" data-step="2">
+        <h2>Langkah 2 · Temukan Nilai Unik</h2>
+        <p class="step-subtitle">Pilih nilai unik yang paling mewakili produk Anda. Bisa lebih dari satu.</p>
+        <div id="value-props-container" class="card-grid"></div>
+        <div class="wizard-actions">
+          <button class="secondary-btn back-btn" data-target="1">Kembali</button>
+          <button class="primary-btn" id="to-step-3">Lanjutkan</button>
+        </div>
+      </section>
+
+      <section class="wizard-step hidden" data-step="3">
+        <h2>Langkah 3 · Segmentasi Terarah</h2>
+        <p class="step-subtitle">Pilih segmen yang ingin difokuskan. Tandai minimal satu segmen sebagai prioritas utama.</p>
+        <div id="segments-container" class="card-grid"></div>
+        <div class="wizard-actions">
+          <button class="secondary-btn back-btn" data-target="2">Kembali</button>
+          <button class="primary-btn" id="to-step-4">Lanjutkan</button>
+        </div>
+      </section>
+
+      <section class="wizard-step hidden" data-step="4">
+        <h2>Langkah 4 · Rencana Aksi</h2>
+        <p class="step-subtitle">Gunakan rekomendasi ini sebagai kompas pemasaran awal.</p>
+        <div id="plan-summary" class="plan-layout"></div>
+        <div class="wizard-actions">
+          <button class="secondary-btn back-btn" data-target="3">Kembali</button>
+          <button class="primary-btn" id="restart">Mulai Ulang</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <div class="chat-widget">
+      <button class="chat-toggle" id="chat-toggle">Asisten Wirausaha</button>
+      <div class="chat-panel hidden" id="chat-panel">
+        <header class="chat-header">
+          <h3>Asisten Wirausaha</h3>
+          <button id="chat-close" aria-label="Tutup">&times;</button>
+        </header>
+        <div class="chat-body" id="chat-body">
+          <div class="chat-message bot">
+            Halo! Ajukan pertanyaan lanjutan kapan pun kamu butuh bantuan.
+          </div>
+        </div>
+        <form id="chat-form" class="chat-input">
+          <input type="text" id="chat-text" placeholder="Tulis pertanyaanmu..." autocomplete="off" />
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
